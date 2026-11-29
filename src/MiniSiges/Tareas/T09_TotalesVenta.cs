@@ -1,17 +1,14 @@
 namespace MiniSiges.Tareas;
 
-/// <summary>
-/// T09 · Total de una venta (tanda B).
-/// Reglas:
-    /// - Total = suma de subtotales de las líneas (Precio × Cantidad) + IGV 18 % sobre esa suma.
-    /// - El IGV se redondea a 2 decimales (AwayFromZero) antes de sumarlo.
-    /// - Venta sin líneas → 0. Venta en estado Anulada → 0.
-    /// - venta null → ArgumentNullException.
-/// </summary>
 public static class TotalesVenta
 {
     public static decimal Total(Venta venta)
     {
-        throw new NotImplementedException("T09 pendiente");
+        if (venta is null) throw new ArgumentNullException(nameof(venta));
+        if (venta.Estado == EstadoVenta.Anulada || venta.Lineas.Count == 0) return 0;
+
+        var subtotal = venta.Lineas.Sum(l => l.Producto.Precio * l.Cantidad);
+        var igv = Math.Round(subtotal * 0.18m, 2, MidpointRounding.AwayFromZero);
+        return subtotal + igv;
     }
 }
