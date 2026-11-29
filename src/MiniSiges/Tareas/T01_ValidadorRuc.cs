@@ -1,17 +1,12 @@
 namespace MiniSiges.Tareas;
 
-/// <summary>
-/// T01 · Validar RUC (tanda B).
-/// Reglas:
-    /// - Devuelve true si el RUC tiene exactamente 11 dígitos numéricos.
-    /// - Debe empezar con 10, 15, 17 o 20; cualquier otro prefijo es inválido.
-    /// - Se ignoran los espacios al inicio y al final.
-    /// - null, cadena vacía o con letras/guiones → false.
-/// </summary>
 public static class ValidadorRuc
 {
     public static bool EsValido(string? ruc)
     {
-        throw new NotImplementedException("T01 pendiente");
+        if (ruc is null) return false;
+        var r = ruc.Trim();
+        if (r.Length != 11 || !r.All(char.IsAsciiDigit)) return false;
+        return r.StartsWith("10") || r.StartsWith("15") || r.StartsWith("17") || r.StartsWith("20");
     }
 }
