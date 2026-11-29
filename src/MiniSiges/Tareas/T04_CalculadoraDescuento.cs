@@ -1,17 +1,11 @@
 namespace MiniSiges.Tareas;
 
-/// <summary>
-/// T04 · Aplicar descuento (tanda B).
-/// Reglas:
-    /// - Devuelve el monto final después de aplicar el porcentaje de descuento.
-    /// - Redondea a 2 decimales con MidpointRounding.AwayFromZero.
-    /// - El porcentaje debe estar entre 0 y 50 (ambos incluidos); fuera de rango → ArgumentOutOfRangeException.
-    /// - Monto negativo → ArgumentException.
-/// </summary>
 public static class CalculadoraDescuento
 {
     public static decimal Aplicar(decimal monto, decimal porcentaje)
     {
-        throw new NotImplementedException("T04 pendiente");
+        if (porcentaje < 0 || porcentaje > 50) throw new ArgumentOutOfRangeException(nameof(porcentaje));
+        if (monto < 0) throw new ArgumentException("El monto no puede ser negativo.");
+        return Math.Round(monto * (1 - porcentaje / 100m), 2, MidpointRounding.AwayFromZero);
     }
 }
