@@ -1,17 +1,21 @@
 namespace MiniSiges.Tareas;
 
-/// <summary>
-/// T17 · Cambiar estado de venta (tanda B).
-/// Reglas:
-    /// - Permitidas: Pendiente → Pagada o Anulada; Pagada → Entregada o Anulada.
-    /// - Anulada y Entregada son finales: no cambian a ningún estado.
-    /// - Transición no permitida (incluido el mismo estado) → InvalidOperationException y el estado NO cambia.
-    /// - venta null → ArgumentNullException.
-/// </summary>
 public static class TransicionVenta
 {
     public static void Cambiar(Venta venta, EstadoVenta nuevo)
     {
-        throw new NotImplementedException("T17 pendiente");
+        if (venta is null) throw new ArgumentNullException(nameof(venta));
+
+        bool permitida = (venta.Estado, nuevo) switch
+        {
+            (EstadoVenta.Pendiente, EstadoVenta.Pagada or EstadoVenta.Anulada) => true,
+            (EstadoVenta.Pagada, EstadoVenta.Entregada or EstadoVenta.Anulada) => true,
+            _ => false
+        };
+
+        if (!permitida)
+            throw new InvalidOperationException($"No se puede pasar de {venta.Estado} a {nuevo}.");
+
+        venta.Estado = nuevo;
     }
 }
