@@ -1,17 +1,16 @@
 namespace MiniSiges.Tareas;
 
-/// <summary>
-/// T13 · Validar email (tanda A).
-/// Reglas:
-    /// - Debe tener exactamente un '@', con texto antes y después.
-    /// - El dominio (después de '@') debe contener al menos un '.', y no puede empezar ni terminar con '.'.
-    /// - No puede contener espacios (en ninguna posición).
-    /// - null o vacío → false.
-/// </summary>
 public static class ValidadorEmail
 {
     public static bool EsValido(string? email)
     {
-        throw new NotImplementedException("T13 pendiente");
+        if (string.IsNullOrEmpty(email) || email.Contains(' ')) return false;
+
+        var partes = email.Split('@');
+        if (partes.Length != 2) return false;                  // exactamente un '@'
+        if (partes[0].Length == 0 || partes[1].Length == 0) return false;
+
+        var dominio = partes[1];
+        return dominio.Contains('.') && !dominio.StartsWith('.') && !dominio.EndsWith('.');
     }
 }
