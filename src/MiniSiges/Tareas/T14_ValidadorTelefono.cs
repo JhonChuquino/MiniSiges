@@ -1,17 +1,16 @@
 namespace MiniSiges.Tareas;
 
-/// <summary>
-/// T14 · Validar celular (tanda B).
-/// Reglas:
-    /// - Celular peruano: 9 dígitos que empiezan con 9.
-    /// - Se acepta el prefijo opcional "+51" al inicio.
-    /// - Se aceptan espacios entre grupos ("+51 987 654 321"); cualquier otro carácter → false.
-    /// - null o vacío → false.
-/// </summary>
 public static class ValidadorTelefono
 {
     public static bool EsValido(string? telefono)
     {
-        throw new NotImplementedException("T14 pendiente");
+        if (string.IsNullOrWhiteSpace(telefono)) return false;
+
+        var t = telefono.Trim();
+        if (t.StartsWith("+51")) t = t.Substring(3);
+        if (t.Any(c => !char.IsAsciiDigit(c) && c != ' ')) return false;
+
+        t = t.Replace(" ", "");
+        return t.Length == 9 && t[0] == '9';
     }
 }
