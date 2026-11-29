@@ -1,17 +1,24 @@
 namespace MiniSiges.Tareas;
 
-/// <summary>
-/// T10 · Subtotal por categoría (tanda A).
-/// Reglas:
-    /// - Agrupa las líneas por Categoria del producto y suma Precio × Cantidad (sin IGV).
-    /// - Las categorías se agrupan sin distinguir mayúsculas; la clave es la categoría tal como aparece la primera vez.
-    /// - Venta sin líneas o Anulada → diccionario vacío.
-    /// - venta null → ArgumentNullException.
-/// </summary>
 public static class ResumenCategorias
 {
     public static Dictionary<string, decimal> SubtotalPorCategoria(Venta venta)
     {
-        throw new NotImplementedException("T10 pendiente");
+        if (venta is null) throw new ArgumentNullException(nameof(venta));
+
+        var resultado = new Dictionary<string, decimal>();
+        if (venta.Estado == EstadoVenta.Anulada) return resultado;
+
+        foreach (var linea in venta.Lineas)
+        {
+            var categoria = linea.Producto.Categoria;
+            // Busca si la categoría ya existe sin distinguir mayúsculas; si existe, usa la clave original
+            var clave = resultado.Keys.FirstOrDefault(k => string.Equals(k, categoria, StringComparison.OrdinalIgnoreCase))
+                        ?? categoria;
+            var subtotal = linea.Producto.Precio * linea.Cantidad;
+            resultado[clave] = resultado.TryGetValue(clave, out var acumulado) ? acumulado + subtotal : subtotal;
+        }
+
+        return resultado;
     }
 }
